@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Exercício de Autenticação JWT</h1>
+        </header>
+
+        <article>
+            <img src="grupo.png" alt="Foto do Grupo" class="grupo-img">
+        </article>
+
+        <footer>
+            <p>Desenvolvido por Marina Queiroz</p>
+            <button onclick="logout()">Sair</button>
+        </footer>
+    </div>
+
+    <script>
+        // Se não estiver logado, volta para a página de login
+        if (!localStorage.getItem('jwt-token')) {
+            window.location.href = 'index.html';
+        }
+
+        // Função para sair
+        function logout() {
+            localStorage.removeItem('jwt-token');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
